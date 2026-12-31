@@ -1,0 +1,20 @@
+name: Build OpenCode macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-13
+    env:
+      MACOSX_DEPLOYMENT_TARGET: 11.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+      - name: Build
+        run: cargo build --release --bin opencode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opencode-macos
+          path: target/release/opencode
